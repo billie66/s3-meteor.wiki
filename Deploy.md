@@ -112,6 +112,61 @@ sudo apt-get update
 sudo apt-get install -y mongodb-org
 ```
 
+安装成功之后，执行命令 `mongo`，
+
+```
+server@aliyun:~$ mongo
+MongoDB shell version: 3.0.7
+connecting to: test
+Server has startup warnings:
+2015-10-25T15:53:28.875+0800 I CONTROL  [initandlisten]
+2015-10-25T15:53:28.875+0800 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+2015-10-25T15:53:28.875+0800 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2015-10-25T15:53:28.875+0800 I CONTROL  [initandlisten]
+2015-10-25T15:53:28.875+0800 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+2015-10-25T15:53:28.875+0800 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+2015-10-25T15:53:28.875+0800 I CONTROL  [initandlisten]
+>
+```
+
+命令执行结果有两条警告信息打印出来，如何消除这些警告信息呢，可以参考[官方文档](https://docs.mongodb.org/manual/tutorial/transparent-huge-pages/#transparent-huge-pages-thp-settings)，也可以按照下面的方法解决：
+
+到 /etc/init 目录下，修改 mongodb 的配置文件 mongod.conf
+
+```
+server@aliyun:/etc/init$ sudo vim mongod.conf
+```
+
+打开 /etc/init/mongod.conf 文件之后，添加下面一些代码，新添加的代码位于中文注释之间：
+
+```
+  chown $DAEMONUSER /var/run/mongodb.pid
+  # 新添加的代码开始位置
+  if test -f /sys/kernel/mm/transparent_hugepage/enabled; then
+    echo never > /sys/kernel/mm/transparent_hugepage/enabled
+  fi
+  if test -f /sys/kernel/mm/transparent_hugepage/defrag; then
+    echo never > /sys/kernel/mm/transparent_hugepage/defrag
+  fi
+  # 新添加的代码结束位置
+end script
+```
+
+然后保存文件，重新启动 mongod 服务
+
+```
+server@aliyun:/etc/init$ sudo service mongod restart
+```
+
+这时再次运行 mongo 命令，就不会出现警告信息了。
+
+```
+server@aliyun:/etc/init$ mongo
+MongoDB shell version: 3.0.7
+connecting to: test
+>
+```
+
 注意：目前 mongodb 官方最新版本是 v3.2，[参考文档](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
 
 #### 安装 nodejs
@@ -334,4 +389,3 @@ sudo service chat start
 * https://www.digitalocean.com/community/tutorials/how-to-deploy-a-meteor-js-application-on-ubuntu-14-04-with-nginx
 
 * https://www.digitalocean.com/community/tutorials/the-upstart-event-system-what-it-is-and-how-to-use-it
-
