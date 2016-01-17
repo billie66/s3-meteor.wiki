@@ -349,8 +349,8 @@ script
     export PATH=/home/peter/.nvm/v0.10.40/bin:/opt/local/bin:/opt/local/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
     # set to home directory of the user Meteor will be running as
-    export PWD=/home/peteor
-    export HOME=/home/peteor
+    export PWD=/home/peter
+    export HOME=/home/peter
     # leave as 127.0.0.1 for security
     export BIND_IP=127.0.0.1
     # the port nginx is proxying requests to
