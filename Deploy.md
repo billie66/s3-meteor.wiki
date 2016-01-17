@@ -301,7 +301,7 @@ server@aliyun:~/chat/bundle$ node main.js
 
 但不幸的是，应用并不能成功运行起来，一般会报告如下错误信息：
 
->Error: /home/peter/meteor/bundle/programs/server/npm/npm-bcrypt/node_modules/bcrypt/build/Release/bcrypt_lib.node: invalid ELF header
+>Error: /home/peter/chat/bundle/programs/server/npm/npm-bcrypt/node_modules/bcrypt/build/Release/bcrypt_lib.node: invalid ELF header
 
 这是因为在 mac 上编译的 bcrypt 模块，不能在 Linux 系统上工作，所以需要在 Linux 系统上重新安装 bcrypt 模块，注意 nodejs 版本为 v0.10.40
 
